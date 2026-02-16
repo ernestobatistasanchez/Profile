@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Académico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #4a4a4a;
+            --accent: #b8860b;
+            --background: #fdfdf8;
+            --surface: #ffffff;
+            --border: #e0e0d8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--background);
+            color: var(--primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 4rem 0 3rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .title-accent {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        .affiliation {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        .header-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.8s ease-out 0.8s both;
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent);
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--background);
+            z-index: 100;
+            animation: fadeIn 0.8s ease-out 1s both;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .bio {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--primary);
+            max-width: 720px;
+        }
+
+        /* Research Interests */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .interest-card {
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .interest-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .interest-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .interest-card p {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        /* Publications */
+        .publication {
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .publication:hover {
+            border-left-color: var(--accent);
+        }
+
+        .pub-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .pub-authors {
+            color: var(--secondary);
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .pub-venue {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-top: 0.2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+            color: var(--secondary);
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        /* Media Cards */
+        .interest-card a:hover {
+            opacity: 0.85;
+        }
+
+        .publication a:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--secondary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            .header-image {
+                width: 140px;
+                height: 140px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Decorative elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(184,134,11,0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Ernesto <span class="title-accent">Batista Sánchez</span></h1>
+                    <p class="subtitle">PhD Researcher in Tourism</p>
+                    <p class="affiliation">Kemmy Business School · University of Limerick</p>
+                </div>
+                <div class="header-image">
+                    👤
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#investigacion">Investigación</a></li>
+                <li><a href="#publicaciones">Publicaciones</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#educacion">Educación</a></li>
+                <li><a href="#docencia">Docencia</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <section id="sobre-mi">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Sobre mí</h2>
+            </div>
+            <p class="bio">
+                Soy un investigador en turismo especializado en imagen de destinos turísticos, destinos turísticos inteligentes y comportamiento del consumidor digital. Mi investigación combina big data y análisis avanzados para comprender cómo la información en línea—incluyendo redes sociales, contenido generado por usuarios y campañas digitales—influye en las percepciones y decisiones de los turistas. Con experiencia docente internacional a nivel de maestría y experiencia académica previa a tiempo completo en Cuba, estoy interesado en contribuir a la investigación y enseñanza en áreas como turismo y hospitalidad, destinos inteligentes, marketing digital y los impactos macroeconómicos del turismo.
+            </p>
+        </section>
+
+        <section id="investigacion">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Áreas de Investigación</h2>
+            </div>
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <div class="interest-icon">🏙️</div>
+                    <h3>Destinos Turísticos Inteligentes</h3>
+                    <p>Inteligencia de destinos y aplicación de tecnologías emergentes para mejorar la experiencia del visitante.</p>
+                </div>
+                <div class="interest-card">
+                    <div class="interest-icon">🎯</div>
+                    <h3>Imagen y Branding de Destinos</h3>
+                    <p>Gestión estratégica de la imagen de destinos turísticos y su impacto en el comportamiento del consumidor.</p>
+                </div>
+                <div class="interest-card">
+                    <div class="interest-icon">💻</div>
+                    <h3>Marketing Digital en Turismo</h3>
+                    <p>Comportamiento del consumidor en línea y marketing digital aplicado al sector turístico.</p>
+                </div>
+                <div class="interest-card">
+                    <div class="interest-icon">📊</div>
+                    <h3>Big Data y AI en Turismo</h3>
+                    <p>Análisis de redes sociales, reseñas en línea y datos web para inteligencia turística.</p>
+                </div>
+                <div class="interest-card">
+                    <div class="interest-icon">🌍</div>
+                    <h3>Impactos Macroeconómicos</h3>
+                    <p>Análisis de impactos económicos del turismo y predicción de demanda turística.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="publicaciones">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Publicaciones Destacadas</h2>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://www.cliffsofmoher.ie/activity-report/" target="_blank" style="color: var(--primary); text-decoration: none;">Cliffs of Moher Activity Report 2024</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Report (2024)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://investigacionesturisticas.ua.es/article/view/25703" target="_blank" style="color: var(--primary); text-decoration: none;">Tecnología para la gestión de la imagen inducida en internet de destinos turísticos</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Investigaciones Turísticas (2024)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://investigacionesturisticas.ua.es/article/view/24300" target="_blank" style="color: var(--primary); text-decoration: none;">Predicción del comportamiento del consumidor en destinos turísticos</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Investigaciones Turísticas (2023)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://dergipark.org.tr/en/pub/ahtr/article/917210" target="_blank" style="color: var(--primary); text-decoration: none;">Influence of Internet on tourism consumer behaviour: A systematic review</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Advances in Hospitality and Tourism Research (2021)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://rus.ucf.edu.cu/index.php/rus/article/view/2368" target="_blank" style="color: var(--primary); text-decoration: none;">Influence of tourism destination image on consumer behaviour</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Journal Article (2021)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://revistas.udenar.edu.co/index.php/rtend/article/view/6685" target="_blank" style="color: var(--primary); text-decoration: none;">Imagen cognitiva de destinos turísticos. Una aproximación desde el destino turístico Holguín, Cuba</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Revista Tendencias (2021)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://revistas.ucm.es/index.php/PEPU/article/view/77526" target="_blank" style="color: var(--primary); text-decoration: none;">Comportamiento del consumidor turístico. Análisis bibliométrico en Scopus</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Pensar la Publicidad (2021)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://www.responsibletravel.org/library/covid-19-climate-change-double-edged-sword-for-tourism-in-cuba/" target="_blank" style="color: var(--primary); text-decoration: none;">The Impact of COVID-19 on International Tourism: Implications for the Cuban Tourism Template</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Book Chapter (2021)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://revistas.ucm.es/index.php/PEPU/article/view/66234" target="_blank" style="color: var(--primary); text-decoration: none;">La creación de los eslóganes de los destinos turísticos internacionales</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Pensar la Publicidad (2020)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title"><a href="https://www.responsibletravel.org/library/turismo-de-pequena-escala-una-mirada-desde-cuba-y-costa-rica/" target="_blank" style="color: var(--primary); text-decoration: none;">Importancia de las pequeñas empresas privadas de alojamiento turístico en el Oriente cubano</a></div>
+                <div class="pub-authors">Batista Sánchez, E.</div>
+                <div class="pub-venue">Book Chapter (2020)</div>
+            </div>
+        </section>
+
+        <section id="media">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Contribuciones en Medios</h2>
+            </div>
+            <p style="color: var(--secondary); margin-bottom: 3rem; font-size: 1.1rem;">
+                Entrevistas y referencias a mi investigación académica en medios nacionales e internacionales.
+            </p>
+
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <div class="interest-icon">📰</div>
+                    <h3>Irish Examiner</h3>
+                    <p style="margin-bottom: 1rem;">The Cliffs of Moher project that could change how Ireland welcomes the world</p>
+                    <div class="pub-venue" style="margin-bottom: 1rem;">October 2025</div>
+                    <a href="https://www.irishexaminer.com/business/economy/arid-41721501.html" target="_blank" style="display: inline-block; padding: 0.5rem 1rem; background: var(--accent); color: white; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; transition: opacity 0.3s;">Read Article</a>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">📺</div>
+                    <h3>RTÉ News</h3>
+                    <p style="margin-bottom: 1rem;">Decline in holidaymakers going to hotter destinations</p>
+                    <div class="pub-venue" style="margin-bottom: 1rem;">June 2025</div>
+                    <a href="https://www.rte.ie/news/europe/2025/0616/1518635-holidaymakers-opting-for-cooler-destinations-in-europe/" target="_blank" style="display: inline-block; padding: 0.5rem 1rem; background: var(--accent); color: white; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; transition: opacity 0.3s;">Read Article</a>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">📰</div>
+                    <h3>Business Post</h3>
+                    <p style="margin-bottom: 1rem;">'Cool-cationing': As holidaymakers escape extreme heat, is Ireland in line for a tourism boost?</p>
+                    <div class="pub-venue" style="margin-bottom: 1rem;">July 2024</div>
+                    <a href="https://www.businesspost.ie/article/cool-cationing-as-holidaymakers-escape-extreme-heat-is-ireland-in-line-for-a-tourism-boost/" target="_blank" style="display: inline-block; padding: 0.5rem 1rem; background: var(--accent); color: white; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; transition: opacity 0.3s;">Read Article</a>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">🎙️</div>
+                    <h3>Skip the Queue Podcast</h3>
+                    <p style="margin-bottom: 1rem;">The Role Of Data For Visitor Attraction Management</p>
+                    <div class="pub-venue" style="margin-bottom: 1rem;">November 2025</div>
+                    <a href="https://www.skipthequeue.fm/episodes/jim-deegan-and-ernesto-batista-sanchez-LhYF3rYr/transcript" target="_blank" style="display: inline-block; padding: 0.5rem 1rem; background: var(--accent); color: white; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; transition: opacity 0.3s;">Listen</a>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">🎙️</div>
+                    <h3>Spotify Podcast</h3>
+                    <p style="margin-bottom: 1rem;">Tourism Research and Data Analytics</p>
+                    <div class="pub-venue" style="margin-bottom: 1rem;">2025</div>
+                    <a href="https://open.spotify.com/episode/4X1f29ABgASUXDQaoBGIZE" target="_blank" style="display: inline-block; padding: 0.5rem 1rem; background: var(--accent); color: white; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; transition: opacity 0.3s;">Listen</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="educacion">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Educación</h2>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">PhD in Tourism / Economics</div>
+                <div class="pub-authors">Kemmy Business School, University of Limerick, Ireland</div>
+                <div class="pub-venue">2022 – Present (Expected: August 2026)</div>
+                <p style="color: var(--secondary); margin-top: 0.5rem; font-size: 1.05rem;">
+                    Thesis: Challenges and Opportunities of responding to a paradigm shift in the tourism marketplace
+                </p>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">PhD in Organisational Management</div>
+                <div class="pub-authors">University of Holguín, Cuba</div>
+                <div class="pub-venue">2018 – 2024 (Completed)</div>
+                <p style="color: var(--secondary); margin-top: 0.5rem; font-size: 1.05rem;">
+                    Thesis: Gestión de la Imagen Inducida en Internet de Destinos Turísticos
+                </p>
+                <p style="color: var(--secondary); margin-top: 0.5rem; font-size: 1.05rem;">
+                    Doctoral research focused on the strategic role of tourism in the Cuban economy and the importance of building a strong, favorable destination image online. Developed a technology for managing the induced image of tourist destinations on the Internet, integrating both cognitive and affective components to positively influence consumer behavior. The model was validated through structural equation modeling and applied to Cuban tourist destinations. DOI: 10.13140/RG.2.2.19335.05280
+                </p>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">MA in International Tourism</div>
+                <div class="pub-authors">Kemmy Business School, University of Limerick, Ireland</div>
+                <div class="pub-venue">2019 – 2021 (Completed)</div>
+                <p style="color: var(--secondary); margin-top: 0.5rem; font-size: 1.05rem;">
+                    Thesis: Investigating how online generated content influence tourism consumer behaviour: A literature review. DOI: 10.13140/RG.2.2.32756.82562
+                </p>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">Master in Tourism Management</div>
+                <div class="pub-authors">University of Holguín, Cuba</div>
+                <div class="pub-venue">2014 – 2016 (Completed)</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">Bachelor's Degree in Tourism</div>
+                <div class="pub-authors">University of Holguín, Cuba</div>
+                <div class="pub-venue">2009 – 2014 (Completed)</div>
+            </div>
+        </section>
+
+        <section id="docencia">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2>Experiencia Docente</h2>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">Lecturer (MA in International Tourism)</div>
+                <div class="pub-authors">National Centre for Tourism Policy Studies, University of Limerick, Ireland</div>
+                <div class="pub-venue">Tourism Principles and Practice (postgraduate) · September 2023 – December 2023</div>
+            </div>
+
+            <div class="publication">
+                <div class="pub-title">University Lecturer (Tourism Department)</div>
+                <div class="pub-authors">University of Holguín, Cuba · Full-time</div>
+                <div class="pub-venue">September 2014 – September 2021 · 7 years 1 month</div>
+                <p style="color: var(--secondary); margin-top: 0.5rem; font-size: 1.05rem;">
+                    • Assistant professor of undergraduate programs in Tourism Management: Service Marketing, E-commerce in Tourism, Online digital reputation management<br>
+                    • Coordinator of the International Symposium of Tourism Management GESTUR in 2019 and 2021<br>
+                    • Supervised undergraduate and Master's theses on topics related to Digital Marketing campaigns, E-commerce, and Online reputation in tourism<br>
+                    • Conducted research projects with international institutions from Cuba, Argentina, Mexico, and US related to smart tourism destinations<br>
+                    • Published research papers in English and Spanish in high-impact peer-reviewed journals on topics related to online reputation, digital marketing, social media, and consumer behavior<br>
+                    • Marketing advisor of tourism companies and Holguin Tourism DMO<br>
+                    • Guest lecturer in tourism programs in Spain, Dominican Republic, Mexico, and Argentina
+                </p>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2>Contacto</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-info">
+                        <h3>Email</h3>
+                        <a href="mailto:ernesto.batistasanchez@ul.ie">ernesto.batistasanchez@ul.ie</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🏢</div>
+                    <div class="contact-info">
+                        <h3>Ubicación</h3>
+                        <p>Kemmy Business School<br>University of Limerick<br>Limerick, Ireland</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🔗</div>
+                    <div class="contact-info">
+                        <h3>Perfiles Académicos</h3>
+                        <a href="https://www.linkedin.com/in/ernesto-batista" target="_blank">LinkedIn</a><br>
+                        <a href="https://orcid.org/your-orcid-id" target="_blank">ORCID</a><br>
+                        <a href="https://www.researchgate.net/profile/Ernesto-Batista" target="_blank">ResearchGate</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Ernesto Batista Sánchez · Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Animate sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
